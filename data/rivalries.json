@@ -1,0 +1,221 @@
+[
+  {
+    "id": "north-london-derby",
+    "name": "North London Derby",
+    "teams": ["arsenal", "tottenham-hotspur"],
+    "heat": 5,
+    "since": 1909,
+    "tagline": "Four miles apart, a century of grievance.",
+    "story": "Arsenal moved north of the Thames to Highbury in 1913, landing on Tottenham's doorstep, and were then controversially elected to the First Division ahead of Spurs when league football resumed in 1919. Spurs have never forgiven it. Arsenal clinched league titles at White Hart Lane in 1971 and 2004, Sol Campbell crossed the divide on a free transfer in 2001, and for years Arsenal fans celebrated 'St Totteringham's Day', the date Spurs could no longer finish above them. Tottenham's new stadium and the end of that run in 2017 have only sharpened the edge.",
+    "notableMatches": [
+      { "date": "1971-05-03", "competition": "First Division", "score": "Tottenham 0–1 Arsenal", "note": "Ray Kennedy's late header seals the title at White Hart Lane, the first leg of Arsenal's Double." },
+      { "date": "2004-04-25", "competition": "Premier League", "score": "Tottenham 2–2 Arsenal", "note": "The Invincibles wrap up the title on enemy turf." },
+      { "date": "2004-11-13", "competition": "Premier League", "score": "Tottenham 4–5 Arsenal", "note": "Nine goals in the highest-scoring derby of the Premier League era." },
+      { "date": "2008-10-29", "competition": "Premier League", "score": "Arsenal 4–4 Tottenham", "note": "Spurs recover from 4–2 down in the 89th minute with goals from Jenas and Lennon." },
+      { "date": "2012-02-26", "competition": "Premier League", "score": "Arsenal 5–2 Tottenham", "note": "Arsenal come from 2–0 down; Walcott scores twice. Repeated as 5–2 the following November." },
+      { "date": "2017-04-30", "competition": "Premier League", "score": "Tottenham 2–0 Arsenal", "note": "Alli and Kane guarantee Spurs finish above Arsenal for the first time in 22 years." }
+    ],
+    "facts": [
+      "Arsenal's election to the First Division in 1919, ahead of Spurs, is the rivalry's founding grievance.",
+      "Sol Campbell, who left Spurs for Arsenal on a free transfer in 2001, and Emmanuel Adebayor, who joined Spurs in 2011 two years after leaving Arsenal, are the most notorious players to wear both shirts.",
+      "Arsenal have twice clinched the league title at White Hart Lane, in 1971 and 2004."
+    ]
+  },
+  {
+    "id": "manchester-derby",
+    "name": "Manchester Derby",
+    "teams": ["manchester-city", "manchester-united"],
+    "heat": 5,
+    "since": 1881,
+    "tagline": "Noisy neighbours turned title rivals.",
+    "story": "For decades the derby was United's dominance against City's romance. Denis Law's back-heel in 1974 helped send United down, City fans unveiled 'Welcome to Manchester' posters after Carlos Tevez switched sides in 2009, and Alex Ferguson dismissed them as 'noisy neighbours'. Then came the 6–1 at Old Trafford, Kompany's header in the 2012 title decider, and a decade in which City became the dominant force in England while United searched for a post-Ferguson identity. Back-to-back FA Cup finals in 2023 and 2024, one win each, show the rivalry is now fought for the biggest prizes.",
+    "notableMatches": [
+      { "date": "1974-04-27", "competition": "First Division", "score": "Manchester United 0–1 Manchester City", "note": "Denis Law's back-heel against his old club; United are relegated." },
+      { "date": "2009-09-20", "competition": "Premier League", "score": "Manchester United 4–3 Manchester City", "note": "Michael Owen wins it deep into 'Fergie time'." },
+      { "date": "2011-10-23", "competition": "Premier League", "score": "Manchester United 1–6 Manchester City", "note": "City's biggest win at Old Trafford since 1955; Balotelli unveils 'Why Always Me?'." },
+      { "date": "2012-04-30", "competition": "Premier League", "score": "Manchester City 1–0 Manchester United", "note": "Kompany's header swings the title race City's way." },
+      { "date": "2023-06-03", "competition": "FA Cup final", "score": "Manchester City 2–1 Manchester United", "note": "First all-Manchester FA Cup final; Gündoğan scores after 12 seconds." },
+      { "date": "2024-05-25", "competition": "FA Cup final", "score": "Manchester City 1–2 Manchester United", "note": "Mainoo and Garnacho win it for United the following year." }
+    ],
+    "facts": [
+      "The first meeting, in 1881, was between Newton Heath and St Mark's (West Gorton), the clubs' original names.",
+      "The 2023 and 2024 FA Cup finals were the first all-Manchester finals in the competition's history.",
+      "United played home matches at Maine Road, City's old ground, after Old Trafford was bombed in the Second World War."
+    ]
+  },
+  {
+    "id": "merseyside-derby",
+    "name": "Merseyside Derby",
+    "teams": ["everton", "liverpool"],
+    "heat": 4,
+    "since": 1894,
+    "tagline": "The friendly derby with the most red cards.",
+    "story": "Liverpool FC was born out of a rent dispute at Anfield in 1892, when Everton left for Goodison Park across Stanley Park. Families are split between the two, and the fixture was long called 'the friendly derby' because fans share stands and pubs. On the pitch it has been anything but: the fixture holds the record for the most red cards in Premier League history. The 1989 FA Cup final, played weeks after Hillsborough, and the 4–4 FA Cup replay of 1991 are the classics. Everton's 2025 move to Hill Dickinson Stadium ended 133 years of Goodison derbies.",
+    "notableMatches": [
+      { "date": "1989-05-20", "competition": "FA Cup final", "score": "Everton 2–3 Liverpool", "note": "Ian Rush scores twice in extra time in the first all-Merseyside final after Hillsborough." },
+      { "date": "1991-02-20", "competition": "FA Cup 5th round replay", "score": "Everton 4–4 Liverpool", "note": "Everton equalise four times; Kenny Dalglish resigns two days later." },
+      { "date": "2024-04-24", "competition": "Premier League", "score": "Everton 2–0 Liverpool", "note": "Everton's first league derby win at Goodison in 14 years dents Liverpool's title challenge." },
+      { "date": "2025-02-12", "competition": "Premier League", "score": "Everton 2–2 Liverpool", "note": "James Tarkowski's 98th-minute volley in the final derby at Goodison Park sparks chaotic scenes." }
+    ],
+    "facts": [
+      "Goodison Park and Anfield were less than a mile apart, separated by Stanley Park.",
+      "The derby holds the Premier League record for red cards in a single fixture.",
+      "Everton's new Hill Dickinson Stadium at Bramley-Moore Dock hosted its first derby in 2025/26."
+    ]
+  },
+  {
+    "id": "north-west-derby",
+    "name": "North West Derby",
+    "teams": ["liverpool", "manchester-united"],
+    "heat": 5,
+    "since": 1894,
+    "tagline": "England's two most decorated clubs.",
+    "story": "The rivalry runs deeper than football: Liverpool and Manchester competed as industrial cities, and the Manchester Ship Canal of 1894 let Manchester bypass the port of Liverpool. On the pitch the two clubs have shared the bulk of English league titles and European Cups, and the pendulum of supremacy has swung from Liverpool's 1970s and 80s to United's Ferguson era and back again under Klopp and Slot. Thrashings in both directions, a 0–5 at Old Trafford and a 7–0 at Anfield, and a 4–3 FA Cup epic in 2024 keep it box office.",
+    "notableMatches": [
+      { "date": "1977-05-21", "competition": "FA Cup final", "score": "Liverpool 1–2 Manchester United", "note": "United deny Liverpool the treble at Wembley." },
+      { "date": "2021-10-24", "competition": "Premier League", "score": "Manchester United 0–5 Liverpool", "note": "Salah's hat-trick humiliates United at Old Trafford." },
+      { "date": "2023-03-05", "competition": "Premier League", "score": "Liverpool 7–0 Manchester United", "note": "The biggest win in the fixture's history." },
+      { "date": "2024-03-17", "competition": "FA Cup quarter-final", "score": "Manchester United 4–3 Liverpool", "note": "Amad Diallo's 121st-minute winner after a wild extra time." }
+    ],
+    "facts": [
+      "Each club has been champion of England 20 times, more than anyone else, and they share nine European Cups.",
+      "Phil Chisnall, in 1964, remains the last player transferred directly between the two clubs.",
+      "The Manchester Ship Canal, opened in 1894, is the origin story of the cities' rivalry."
+    ]
+  },
+  {
+    "id": "tyne-wear-derby",
+    "name": "Tyne–Wear Derby",
+    "teams": ["newcastle-united", "sunderland"],
+    "heat": 5,
+    "since": 1883,
+    "tagline": "Twelve miles, two cathedrals of noise.",
+    "story": "Newcastle and Sunderland have been at odds since the English Civil War, when the towns took opposite sides, and the football rivalry inherited all of it. The 1990 play-off semi-final, won by Sunderland at St James' Park, was marred by a pitch invasion; Newcastle's 5–1 of 2010 and Sunderland's 3–0 under Paolo Di Canio in 2013 book-end the modern era, the latter starting a run of six straight Sunderland derby wins before both clubs tumbled out of the top flight. Sunderland's 2025 promotion restored the derby to the Premier League after nine years.",
+    "notableMatches": [
+      { "date": "1990-05-16", "competition": "Second Division play-off semi-final", "score": "Newcastle United 0–2 Sunderland", "note": "Sunderland win at St James' Park; a pitch invasion halts play before the final whistle." },
+      { "date": "2010-10-31", "competition": "Premier League", "score": "Newcastle United 5–1 Sunderland", "note": "Kevin Nolan's hat-trick on Halloween." },
+      { "date": "2013-04-14", "competition": "Premier League", "score": "Newcastle United 0–3 Sunderland", "note": "Di Canio's knee-slide; Sunderland's first win at St James' in 13 years." }
+    ],
+    "facts": [
+      "Sunderland's run of six consecutive derby wins between April 2013 and October 2015 is the longest in the fixture.",
+      "The 2025/26 season brought the first Premier League Tyne–Wear derby since 2016.",
+      "Alan Shearer's 206th and final Newcastle goal was a penalty in a 4–1 derby win at Sunderland in April 2006."
+    ]
+  },
+  {
+    "id": "m23-derby",
+    "name": "M23 Derby",
+    "teams": ["brighton", "crystal-palace"],
+    "heat": 3,
+    "since": 1920,
+    "tagline": "Forty miles of motorway and a 1970s grudge.",
+    "story": "Brighton and Palace are not neighbours; the rivalry was manufactured in the 1970s when former Spurs team-mates Alan Mullery and Terry Venables managed the clubs and the sides met repeatedly, including a bad-tempered FA Cup tie decided at a neutral Stamford Bridge. Mullery's coin-throwing outburst sealed it. The 2013 Championship play-off semi-final, when Wilfried Zaha's two goals silenced the Amex, is the defining modern chapter, and the clubs have met in the Premier League every season since 2017.",
+    "notableMatches": [
+      { "date": "1976-12-06", "competition": "FA Cup 1st round second replay", "score": "Brighton 0–1 Crystal Palace", "note": "At Stamford Bridge: a disallowed Brighton penalty and Mullery's fury make the rivalry." },
+      { "date": "2013-05-13", "competition": "Championship play-off semi-final", "score": "Brighton 0–2 Crystal Palace", "note": "Zaha scores twice at the Amex to send Palace to Wembley and promotion." },
+      { "date": "2021-09-27", "competition": "Premier League", "score": "Crystal Palace 1–1 Brighton", "note": "Neal Maupay's 95th-minute equaliser at Selhurst Park." }
+    ],
+    "facts": [
+      "The M23 motorway connects south London to the Sussex coast, giving the derby its name.",
+      "Palace's 2013 play-off win launched their current Premier League era.",
+      "The clubs first met in the Premier League in November 2017."
+    ]
+  },
+  {
+    "id": "arsenal-chelsea",
+    "name": "Arsenal v Chelsea",
+    "teams": ["arsenal", "chelsea"],
+    "heat": 4,
+    "since": 1907,
+    "tagline": "London's heavyweight clash of the Premier League era.",
+    "story": "Not a traditional derby, but since Roman Abramovich's arrival in 2003 the two clubs have fought for titles and cups, and the fixture has produced some of the capital's most memorable matches: a nine-goal thriller in 2011, Chelsea's 6–0 on Arsène Wenger's 1,000th match, and three finals in four years. Both clubs now chase the top four and silverware from opposite ends of London.",
+    "notableMatches": [
+      { "date": "2011-10-29", "competition": "Premier League", "score": "Chelsea 3–5 Arsenal", "note": "Van Persie hat-trick, Terry's slip and a last-minute lob." },
+      { "date": "2014-03-22", "competition": "Premier League", "score": "Chelsea 6–0 Arsenal", "note": "Wenger's 1,000th match in charge ends in a six-goal rout." },
+      { "date": "2017-05-27", "competition": "FA Cup final", "score": "Arsenal 2–1 Chelsea", "note": "Ramsey's late header wins Wenger's seventh FA Cup." },
+      { "date": "2019-05-29", "competition": "Europa League final", "score": "Chelsea 4–1 Arsenal", "note": "Hazard's farewell in Baku." },
+      { "date": "2020-08-01", "competition": "FA Cup final", "score": "Arsenal 2–1 Chelsea", "note": "Aubameyang scores twice behind closed doors at Wembley." }
+    ],
+    "facts": [
+      "The clubs met in five major finals between 2002 and 2020: three FA Cup finals, a League Cup final and a Europa League final.",
+      "Petr Čech, Cesc Fàbregas, Ashley Cole, Olivier Giroud and Willian all played for both.",
+      "Chelsea's 6–0 in 2014 matched the six-goal margin of the 8–2 at Old Trafford as the heaviest defeat of Arsène Wenger's Arsenal reign."
+    ]
+  },
+  {
+    "id": "chelsea-tottenham",
+    "name": "Chelsea v Tottenham",
+    "teams": ["chelsea", "tottenham-hotspur"],
+    "heat": 4,
+    "since": 1909,
+    "tagline": "The Battle of the Bridge and a long Spurs drought.",
+    "story": "Tottenham went 28 years without a league win at Stamford Bridge until 2018, and Chelsea revelled in it. The fixture's peak came in May 2016, when nine Tottenham players were booked and Chelsea's 2–2 draw handed the title to Leicester, with Eden Hazard's equaliser celebrated at Stamford Bridge like a cup win. The 2008 League Cup final, won by Spurs, and a string of ill-tempered league meetings since keep the heat high.",
+    "notableMatches": [
+      { "date": "2008-02-24", "competition": "League Cup final", "score": "Tottenham 2–1 Chelsea", "note": "Jonathan Woodgate's extra-time winner at Wembley." },
+      { "date": "2015-01-01", "competition": "Premier League", "score": "Tottenham 5–3 Chelsea", "note": "Harry Kane announces himself with two goals in a New Year's Day thriller." },
+      { "date": "2016-05-02", "competition": "Premier League", "score": "Chelsea 2–2 Tottenham", "note": "The Battle of the Bridge: nine Spurs bookings and Leicester crowned champions." }
+    ],
+    "facts": [
+      "Tottenham's 2018 win at Stamford Bridge ended a 28-year wait for a league victory there.",
+      "The 2016 draw set a Premier League record for bookings by one team in a match.",
+      "Mauricio Pochettino and Antonio Conte have managed both clubs."
+    ]
+  },
+  {
+    "id": "roses-rivalry",
+    "name": "Roses Rivalry",
+    "teams": ["leeds-united", "manchester-united"],
+    "heat": 4,
+    "since": 1906,
+    "tagline": "Lancashire against Yorkshire, Revie against Busby.",
+    "story": "The War of the Roses provides the mythology; Don Revie's Leeds against Matt Busby's United in the 1960s and 70s provides the football. Leeds pipped United to the 1992 title, the last before the Premier League, then sold Eric Cantona to Old Trafford months later, a transfer that changed English football. Leeds' long exile from the top flight and United's 6–2 win in 2020 kept the grudge simmering; Leeds' 2025 promotion brought the fixture back.",
+    "notableMatches": [
+      { "date": "1965-03-31", "competition": "FA Cup semi-final replay", "score": "Leeds United 1–0 Manchester United", "note": "Billy Bremner's late winner after a brutal first match at Hillsborough." },
+      { "date": "2020-12-20", "competition": "Premier League", "score": "Manchester United 6–2 Leeds United", "note": "McTominay scores twice inside three minutes in the first Premier League meeting in 16 years." }
+    ],
+    "facts": [
+      "Leeds won the final First Division title in 1992, finishing above United.",
+      "Eric Cantona moved from Leeds to United in November 1992 for about £1.2m.",
+      "Alan Smith and Rio Ferdinand both made the move from Elland Road to Old Trafford."
+    ]
+  },
+  {
+    "id": "city-liverpool",
+    "name": "Manchester City v Liverpool",
+    "teams": ["manchester-city", "liverpool"],
+    "heat": 4,
+    "since": 1893,
+    "tagline": "The title rivalry that defined the Guardiola–Klopp years.",
+    "story": "Few rivalries have been decided by such fine margins. In January 2019 John Stones cleared a Liverpool shot 11 millimetres from the line and City won 2–1 on the way to a title decided by a single point, with Liverpool's 97 points the most ever by a runner-up at the time. The clubs traded championships for most of a decade, met in a Champions League quarter-final and a Community Shield shoot-out, and produced a string of 2–2 draws that felt like finals.",
+    "notableMatches": [
+      { "date": "2018-04-04", "competition": "Champions League quarter-final", "score": "Liverpool 3–0 Manchester City", "note": "Anfield blitz: three goals inside the first 31 minutes." },
+      { "date": "2019-01-03", "competition": "Premier League", "score": "Manchester City 2–1 Liverpool", "note": "Stones' goal-line clearance by 11mm; Liverpool's only league defeat of the season." },
+      { "date": "2022-04-10", "competition": "Premier League", "score": "Manchester City 2–2 Liverpool", "note": "A draw that kept City one point clear in a race decided on the final day." }
+    ],
+    "facts": [
+      "City (2019, 98 points) and Liverpool (2020, 99 points) posted two of the highest totals in Premier League history in consecutive seasons.",
+      "Raheem Sterling's 2015 move from Liverpool to City remains a flashpoint for Anfield supporters.",
+      "The 2019 Community Shield was decided on penalties after a 1–1 draw."
+    ]
+  },
+  {
+    "id": "arsenal-united",
+    "name": "Arsenal v Manchester United",
+    "teams": ["arsenal", "manchester-united"],
+    "heat": 4,
+    "since": 1894,
+    "tagline": "Wenger v Ferguson, pizza and all.",
+    "story": "Between 1996 and 2005 this was the fixture that decided English titles. Arsène Wenger's Arsenal and Alex Ferguson's United traded championships, Patrick Vieira and Roy Keane squared up in the tunnel, Ruud van Nistelrooy missed a last-minute penalty in the 'Battle of Old Trafford', and a year later the 'Battle of the Buffet' ended Arsenal's 49-match unbeaten run with a slice of pizza thrown at Ferguson. United's 8–2 in 2011 marked the end of the era.",
+    "notableMatches": [
+      { "date": "1999-04-14", "competition": "FA Cup semi-final replay", "score": "Arsenal 1–2 Manchester United", "note": "Giggs' slalom goal at Villa Park on the way to the Treble." },
+      { "date": "2003-09-21", "competition": "Premier League", "score": "Manchester United 0–0 Arsenal", "note": "The Battle of Old Trafford: Van Nistelrooy's missed penalty and a mass brawl." },
+      { "date": "2004-10-24", "competition": "Premier League", "score": "Manchester United 2–0 Arsenal", "note": "The Battle of the Buffet ends the Invincibles' 49-game unbeaten run." },
+      { "date": "2011-08-28", "competition": "Premier League", "score": "Manchester United 8–2 Arsenal", "note": "Arsenal's heaviest defeat since 1896." }
+    ],
+    "facts": [
+      "Arsenal's 49-match unbeaten run is a Premier League record; it ended at Old Trafford.",
+      "Robin van Persie's 2012 move from Arsenal to United delivered Ferguson's final title.",
+      "Vieira and Keane's tunnel confrontation at Highbury in 2005 is one of the Premier League's most replayed moments."
+    ]
+  }
+]

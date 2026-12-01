@@ -1,26 +1,199 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css"; /* copied from node_modules/shadcn/dist/tailwind.css (v4.23.0); the Turbopack CSS resolver does not follow its export map */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Premier League brand tokens */
+  --color-pl-purple: var(--pl-purple);
+  --color-pl-purple-deep: var(--pl-purple-deep);
+  --color-pl-pink: var(--pl-pink);
+  --color-pl-green: var(--pl-green);
+  --color-pl-cyan: var(--pl-cyan);
+  --color-pl-yellow: var(--pl-yellow);
+  --color-win: var(--win);
+  --color-draw: var(--draw);
+  --color-loss: var(--loss);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --pl-purple: #37003c;
+  --pl-purple-deep: #1d0022;
+  --pl-pink: #e90052;
+  --pl-green: #00ff85;
+  --pl-cyan: #04f5ff;
+  --pl-yellow: #ffd300;
+  --win: #00c26a;
+  --draw: #8a8a96;
+  --loss: #e9325c;
+
+  --background: #f6f3f9;
+  --foreground: #1d0022;
+  --card: #ffffff;
+  --card-foreground: #1d0022;
+  --popover: #ffffff;
+  --popover-foreground: #1d0022;
+  --primary: #37003c;
+  --primary-foreground: #ffffff;
+  --secondary: #ebe6f1;
+  --secondary-foreground: #37003c;
+  --muted: #eee9f3;
+  --muted-foreground: #6b5f73;
+  --accent: #efe8f6;
+  --accent-foreground: #37003c;
+  --destructive: #e9325c;
+  --border: #e2dbe9;
+  --input: #e2dbe9;
+  --ring: #e90052;
+  --chart-1: #37003c;
+  --chart-2: #e90052;
+  --chart-3: #00b86b;
+  --chart-4: #0096a8;
+  --chart-5: #ffd300;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1d0022;
+  --sidebar-primary: #37003c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1ebf6;
+  --sidebar-accent-foreground: #37003c;
+  --sidebar-border: #e2dbe9;
+  --sidebar-ring: #e90052;
+}
+
+.dark {
+  --background: #0d0612;
+  --foreground: #f4f0f7;
+  --card: #150a1c;
+  --card-foreground: #f4f0f7;
+  --popover: #1b0f24;
+  --popover-foreground: #f4f0f7;
+  --primary: #e90052;
+  --primary-foreground: #ffffff;
+  --secondary: #231431;
+  --secondary-foreground: #f4f0f7;
+  --muted: #1f1328;
+  --muted-foreground: #a899b3;
+  --accent: #2a1838;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4d6d;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #e90052;
+  --chart-1: #00ff85;
+  --chart-2: #04f5ff;
+  --chart-3: #e90052;
+  --chart-4: #b388ff;
+  --chart-5: #ffd300;
+  --sidebar: #0d0612;
+  --sidebar-foreground: #e9e2ee;
+  --sidebar-primary: #e90052;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1f1328;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #e90052;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+  }
+  html:not(.dark) {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgba(55, 0, 60, 0.45), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(233, 0, 82, 0.12), transparent 55%);
+    background-attachment: fixed;
+  }
+  html:not(.dark) body {
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgba(55, 0, 60, 0.08), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(233, 0, 82, 0.06), transparent 55%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .glass {
+    background: color-mix(in oklab, var(--card) 82%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .text-gradient-pl {
+    background: linear-gradient(90deg, var(--pl-green), var(--pl-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) transparent;
+  }
+  .live-dot {
+    box-shadow: 0 0 0 0 rgba(0, 255, 133, 0.7);
+    animation: live-pulse 1.6s infinite;
+  }
+  @keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 133, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(0, 255, 133, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 133, 0); }
+  }
+  .kenburns {
+    animation: kenburns 18s ease-out forwards;
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.25) translate3d(0, -2%, 0); }
+    to { transform: scale(1) translate3d(0, 0, 0); }
+  }
 }

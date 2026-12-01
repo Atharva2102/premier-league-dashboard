@@ -1,0 +1,383 @@
+[
+          {
+                    "id": "emirates",
+                    "name": "Emirates Stadium",
+                    "club": "arsenal",
+                    "city": "London",
+                    "capacity": 60704,
+                    "opened": 2006,
+                    "lat": 51.555,
+                    "lng": -0.10833333,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Emirates_Stadium",
+                    "description": "The Emirates Stadium is a football stadium in Holloway, London, England. It has been the home stadium of Arsenal Football Club since its completion in 2006. Arsenal's women's team made the stadium their home in 2024. It has a current seated capacity of 60,704, making it one of the largest football stadiums in England by capacity.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Emirates_Stadium_aerial_2020-07.jpg/1920px-Emirates_Stadium_aerial_2020-07.jpg",
+                              "title": "File:Emirates Stadium aerial 2020-07.jpg",
+                              "license": "CC BY-SA 4.0",
+                              "author": "Ed g2s",
+                              "page": "https://commons.wikimedia.org/wiki/File:Emirates_Stadium_aerial_2020-07.jpg"
+                    }
+          },
+          {
+                    "id": "villa-park",
+                    "name": "Villa Park",
+                    "club": "aston-villa",
+                    "city": "Birmingham",
+                    "capacity": 42918,
+                    "opened": 1897,
+                    "lat": 52.50916667,
+                    "lng": -1.88472222,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Villa_Park",
+                    "description": "Villa Park is a football stadium in Aston, Birmingham, with a seating capacity of 43,205. It has been the home of Premier League club Aston Villa since 1897. The ground is less than a mile from both Witton and Aston railway stations and has hosted seventeen England internationals at senior level, the first in 1899 and the most recent in 2025. Villa Park has hosted 55 FA Cup semi-finals, more than ",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Birmingham_aston_villa_park_stadium.jpg/1920px-Birmingham_aston_villa_park_stadium.jpg",
+                              "title": "File:Birmingham aston villa park stadium.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:Birmingham_aston_villa_park_stadium.jpg"
+                    }
+          },
+          {
+                    "id": "vitality",
+                    "name": "Vitality Stadium",
+                    "club": "bournemouth",
+                    "city": "Bournemouth",
+                    "capacity": 11307,
+                    "opened": 1910,
+                    "lat": 50.73527778,
+                    "lng": -1.83833333,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Dean_Court",
+                    "description": "Dean Court, currently known as Vitality Stadium for sponsorship purposes, is a football stadium in Boscombe, a suburb of Bournemouth, Dorset, England, and is the home ground of AFC Bournemouth. The stadium has a capacity of 12,357.",
+                    "image": {
+                              "url": "/stadiums/vitality-1920.jpg",
+                              "title": null,
+                              "license": "All rights reserved",
+                              "author": "IMAGO",
+                              "page": "https://www.footballgroundguide.com"
+                    }
+          },
+          {
+                    "id": "gtech",
+                    "name": "Gtech Community Stadium",
+                    "club": "brentford",
+                    "city": "London",
+                    "capacity": 17250,
+                    "opened": 2020,
+                    "lat": 51.49083333,
+                    "lng": -0.28861111,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Brentford_Community_Stadium",
+                    "description": "The Brentford Community Stadium, currently known as the Gtech Community Stadium for sponsorship reasons, is a football stadium in Brentford, West London that is the home of Premier League football club Brentford. The stadium has a capacity of 17,250 and is suitable for use for both association football and rugby union matches. Opened in 2020, the stadium is at the heart of plans to regenerate the ",
+                    "image": {
+                              "url": "/stadiums/gtech-1920.jpg",
+                              "title": null,
+                              "license": "All rights reserved",
+                              "author": null,
+                              "page": null
+                    }
+          },
+          {
+                    "id": "amex",
+                    "name": "American Express Stadium",
+                    "club": "brighton",
+                    "city": "Brighton",
+                    "capacity": 31876,
+                    "opened": 2011,
+                    "lat": 50.86182222,
+                    "lng": -0.08327778,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Falmer_Stadium",
+                    "description": "Falmer Stadium, currently known as the American Express Stadium for sponsorship reasons and more commonly referred to as the Amex, is a football stadium in Brighton and Hove, East Sussex, England. With a capacity of 32,500, it is the second-largest stadium in South East England, and the 30th-largest stadium in the United Kingdom.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Amex_Community_Stadium.jpg/1920px-Amex_Community_Stadium.jpg",
+                              "title": "File:Amex Community Stadium.jpg",
+                              "license": "CC BY-SA 4.0",
+                              "author": "Barbara van Cleve",
+                              "page": "https://commons.wikimedia.org/wiki/File:Amex_Community_Stadium.jpg"
+                    }
+          },
+          {
+                    "id": "stamford-bridge",
+                    "name": "Stamford Bridge",
+                    "club": "chelsea",
+                    "city": "London",
+                    "capacity": 40173,
+                    "opened": 1877,
+                    "lat": 51.4817,
+                    "lng": -0.191,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Stamford_Bridge",
+                    "description": "Stamford Bridge may refer to:Stamford Bridge, East Riding of Yorkshire, a village in England\nBattle of Stamford Bridge, 25 September 1066\nStamford Bridge (bridge), a bridge in the village of Stamford Bridge\nStamford Bridge (stadium), in London\nStamford Bridge, United States, a bridge on the National Register of Historic Places",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/London_Stamford_Bridge.jpg/1920px-London_Stamford_Bridge.jpg",
+                              "title": "File:London Stamford Bridge.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:London_Stamford_Bridge.jpg"
+                    }
+          },
+          {
+                    "id": "cbs-arena",
+                    "name": "Coventry Building Society Arena",
+                    "club": "coventry-city",
+                    "city": "Coventry",
+                    "capacity": 32609,
+                    "opened": 2005,
+                    "lat": 52.44805556,
+                    "lng": -1.49555556,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Coventry_Building_Society_Arena",
+                    "description": "The Coventry Building Society Arena is a complex in Coventry, West Midlands, England. It includes a 32,609-seater stadium which is currently home to Premier League club Coventry City, along with facilities which include a 6,000 square metre exhibition hall, a hotel and a casino. The site is also home to Arena Park Shopping Centre, containing one of UK's largest Tesco Extra shopping centres. Built ",
+                    "image": {
+                              "url": "/stadiums/cbs-arena-1920.jpg",
+                              "title": null,
+                              "license": "All rights reserved",
+                              "author": "IMAGO",
+                              "page": "https://www.footballgroundguide.com"
+                    }
+          },
+          {
+                    "id": "selhurst-park",
+                    "name": "Selhurst Park",
+                    "club": "crystal-palace",
+                    "city": "London",
+                    "capacity": 25194,
+                    "opened": 1924,
+                    "lat": 51.39833333,
+                    "lng": -0.08555556,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Selhurst_Park",
+                    "description": "Selhurst Park is a football stadium in Selhurst, in the London Borough of Croydon, England. It serves as the home ground of Premier League club Crystal Palace. The stadium was designed by Archibald Leitch and opened in 1924. It has hosted international football, as well as games for the 1948 Summer Olympics. It was shared by Charlton Athletic from 1985 to 1991 and Wimbledon from 1991 to 2003.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/2023_09_09_arne_mueseler_17_17_51_00742-Verbessert-RR_%2853284384393%29.jpg/1920px-2023_09_09_arne_mueseler_17_17_51_00742-Verbessert-RR_%2853284384393%29.jpg",
+                              "title": "File:2023 09 09 arne mueseler 17 17 51 00742-Verbessert-RR (53284384393).jpg",
+                              "license": "CC BY-SA 2.0",
+                              "author": "Arne Müseler from Salzburg, AT",
+                              "page": "https://commons.wikimedia.org/wiki/File:2023_09_09_arne_mueseler_17_17_51_00742-Verbessert-RR_(53284384393).jpg"
+                    }
+          },
+          {
+                    "id": "hill-dickinson",
+                    "name": "Hill Dickinson Stadium",
+                    "club": "everton",
+                    "city": "Liverpool",
+                    "capacity": 52769,
+                    "opened": 2025,
+                    "lat": 53.4251,
+                    "lng": -3.0028,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Hill_Dickinson_Stadium",
+                    "description": "Hill Dickinson Stadium, known as Bramley-Moore Dock Stadium or Everton Stadium during construction and renamed for sponsorship reasons, is a football stadium at Bramley-Moore Dock in Vauxhall, Liverpool, England. It is the home ground of Premier League club Everton, replacing Goodison Park.",
+                    "image": {
+                              "url": "/stadiums/hill-dickinson-1920.jpg",
+                              "title": null,
+                              "license": "All rights reserved",
+                              "author": null,
+                              "page": null
+                    },
+                    "aerialOutdated": true
+          },
+          {
+                    "id": "craven-cottage",
+                    "name": "Craven Cottage",
+                    "club": "fulham",
+                    "city": "London",
+                    "capacity": 29600,
+                    "opened": 1896,
+                    "lat": 51.475,
+                    "lng": -0.22166667,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Craven_Cottage",
+                    "description": "Craven Cottage is a football stadium in Fulham, West London, England, which has been the home of Fulham F.C. since 1896. The ground's capacity is 28,107; the record attendance is 49,335, for a game against Millwall in 1938. Next to Bishop's Park on the banks of the River Thames, it was originally a royal hunting lodge and has a history dating back over 300 years.",
+                    "image": {
+                              "url": "/stadiums/craven-cottage-1920.jpg",
+                              "title": null,
+                              "license": "All rights reserved",
+                              "author": "IMAGO",
+                              "page": "https://www.footballgroundguide.com"
+                    }
+          },
+          {
+                    "id": "mkm",
+                    "name": "MKM Stadium",
+                    "club": "hull-city",
+                    "city": "Kingston upon Hull",
+                    "capacity": 25400,
+                    "opened": 2002,
+                    "lat": 53.74611111,
+                    "lng": -0.36777778,
+                    "wikipedia": "https://en.wikipedia.org/wiki/MKM_Stadium",
+                    "description": "The MKM Stadium is a multi-purpose stadium in Kingston upon Hull, England. It has a current capacity of 24,983. The stadium is home to both association football club Hull City A.F.C. of the Premier League and rugby league club Hull F.C. of the Super League.",
+                    "image": {
+                              "url": "/stadiums/mkm-1920.jpg",
+                              "title": null,
+                              "license": "All rights reserved",
+                              "author": null,
+                              "page": null
+                    }
+          },
+          {
+                    "id": "portman-road",
+                    "name": "Portman Road",
+                    "club": "ipswich-town",
+                    "city": "Ipswich",
+                    "capacity": 29813,
+                    "opened": 1884,
+                    "lat": 52.055,
+                    "lng": 1.14527778,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Portman_Road",
+                    "description": "Portman Road is a football stadium in Ipswich, Suffolk, England, which has been the home ground of Ipswich Town since 1884. The stadium has also hosted many England youth international matches, and one senior England friendly international match, against Croatia in 2003. It staged several other sporting events, including athletics meetings and international hockey matches, musical concerts and Chr",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Portman_Road_aerial.jpg/1920px-Portman_Road_aerial.jpg",
+                              "title": "File:Portman Road aerial.jpg",
+                              "license": "CC BY 2.0",
+                              "author": "John Fielding from Norwich, UK",
+                              "page": "https://commons.wikimedia.org/wiki/File:Portman_Road_aerial.jpg"
+                    }
+          },
+          {
+                    "id": "elland-road",
+                    "name": "Elland Road",
+                    "club": "leeds-united",
+                    "city": "Leeds",
+                    "capacity": 37645,
+                    "opened": 1897,
+                    "lat": 53.77777778,
+                    "lng": -1.57222222,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Elland_Road",
+                    "description": "Elland Road, or Elland Road Stadium, is a football stadium in Beeston, Leeds, West Yorkshire, England, which has been the home of Leeds United since the club's formation in 1919. With a capacity of 37,633, the stadium is the 14th largest football stadium in England.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Elland_Road_2023_cropped.jpg/1920px-Elland_Road_2023_cropped.jpg",
+                              "title": "File:Elland Road 2023 cropped.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler, cropped by Blackcat",
+                              "page": "https://commons.wikimedia.org/wiki/File:Elland_Road_2023_cropped.jpg"
+                    }
+          },
+          {
+                    "id": "anfield",
+                    "name": "Anfield",
+                    "club": "liverpool",
+                    "city": "Liverpool",
+                    "capacity": 61276,
+                    "opened": 1884,
+                    "lat": 53.43083333,
+                    "lng": -2.96083333,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Anfield",
+                    "description": "Anfield is a football stadium in the area of Anfield, Liverpool, England, which has been the home of Liverpool Football Club since their formation in 1892. The stadium has a seating capacity of 61,276, making it the fifth-largest football stadium in England. It was originally the home of Everton from 1884 to 1891 before they moved to Goodison Park after a dispute with Anfield owner and club presid",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Liverpool_anfield_road_stadium.jpg/1920px-Liverpool_anfield_road_stadium.jpg",
+                              "title": "File:Liverpool anfield road stadium.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:Liverpool_anfield_road_stadium.jpg"
+                    }
+          },
+          {
+                    "id": "etihad",
+                    "name": "Etihad Stadium",
+                    "club": "manchester-city",
+                    "city": "Manchester",
+                    "capacity": 52900,
+                    "opened": 2002,
+                    "lat": 53.483144,
+                    "lng": -2.20039,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Etihad_Stadium",
+                    "description": "The Etihad Stadium is the home of Premier League club Manchester City, with a domestic football capacity of 61,038, making it the 6th-largest football stadium in England and 8th-largest stadium in the United Kingdom.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Manchester_city_etihad_stadium.jpg/1920px-Manchester_city_etihad_stadium.jpg",
+                              "title": "File:Manchester city etihad stadium.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:Manchester_city_etihad_stadium.jpg"
+                    }
+          },
+          {
+                    "id": "old-trafford",
+                    "name": "Old Trafford",
+                    "club": "manchester-united",
+                    "city": "Manchester",
+                    "capacity": 74197,
+                    "opened": 1910,
+                    "lat": 53.46305556,
+                    "lng": -2.29138889,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Old_Trafford",
+                    "description": "Old Trafford is a football stadium in the Old Trafford area of Greater Manchester, England. It is the home ground of Manchester United. With a capacity of 74,158, it is the largest club football stadium in the United Kingdom, and the eleventh-largest in Europe. It is about half a mile from Old Trafford Cricket Ground and the adjacent tram stop.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Manchester_United_Old_Trafford.jpg/1920px-Manchester_United_Old_Trafford.jpg",
+                              "title": "File:Manchester United Old Trafford.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:Manchester_United_Old_Trafford.jpg"
+                    }
+          },
+          {
+                    "id": "st-james-park",
+                    "name": "St James' Park",
+                    "club": "newcastle-united",
+                    "city": "Newcastle upon Tyne",
+                    "capacity": 52305,
+                    "opened": 1892,
+                    "lat": 54.97555556,
+                    "lng": -1.62166667,
+                    "wikipedia": "https://en.wikipedia.org/wiki/St_James'_Park",
+                    "description": "St. James' Park is a football stadium in Newcastle upon Tyne, England. It is the home of Newcastle United. With a seating capacity of 52,719, it is the 9th largest football stadium in England.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/St_James%27_Park_Drone_Photo.jpg/1920px-St_James%27_Park_Drone_Photo.jpg",
+                              "title": "File:St James' Park Drone Photo.jpg",
+                              "license": "CC BY-SA 4.0",
+                              "author": "GrenLen",
+                              "page": "https://commons.wikimedia.org/wiki/File:St_James%27_Park_Drone_Photo.jpg"
+                    }
+          },
+          {
+                    "id": "city-ground",
+                    "name": "City Ground",
+                    "club": "nottingham-forest",
+                    "city": "Nottingham",
+                    "capacity": 30404,
+                    "opened": 1898,
+                    "lat": 52.94,
+                    "lng": -1.13277778,
+                    "wikipedia": "https://en.wikipedia.org/wiki/City_Ground",
+                    "description": "The  City Ground is a football stadium in West Bridgford, Nottinghamshire, England, on the banks of the River Trent. It has been home to Nottingham Forest since 1898 and has a capacity of 31,212, with plans to increase capacity to 45,000 and eventually to 52,500.",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Nottingham_the_city_ground_stadium_forest.jpg/1920px-Nottingham_the_city_ground_stadium_forest.jpg",
+                              "title": "File:Nottingham the city ground stadium forest.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:Nottingham_the_city_ground_stadium_forest.jpg"
+                    }
+          },
+          {
+                    "id": "tottenham-hotspur-stadium",
+                    "name": "Tottenham Hotspur Stadium",
+                    "club": "tottenham-hotspur",
+                    "city": "London",
+                    "capacity": 62850,
+                    "opened": 2019,
+                    "lat": 51.6044,
+                    "lng": -0.0664,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium",
+                    "description": "Tottenham Hotspur Stadium is a multi-purpose stadium in Tottenham, London, England. It is owned and operated by the Premier League club Tottenham Hotspur, replacing the club's previous ground, White Hart Lane. With a seating capacity of 62,850, it is the third largest football stadium in England and the largest club ground in London. It is also used for NFL International Series games. It features ",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/London_Tottenham_Hotspur_Stadium.jpg/1920px-London_Tottenham_Hotspur_Stadium.jpg",
+                              "title": "File:London Tottenham Hotspur Stadium.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:London_Tottenham_Hotspur_Stadium.jpg"
+                    }
+          },
+          {
+                    "id": "stadium-of-light",
+                    "name": "Stadium of Light",
+                    "club": "sunderland",
+                    "city": "Sunderland",
+                    "capacity": 49000,
+                    "opened": 1997,
+                    "lat": 54.91442907,
+                    "lng": -1.38817297,
+                    "wikipedia": "https://en.wikipedia.org/wiki/Stadium_of_Light",
+                    "description": "The Stadium of Light is an all-seater football stadium in Sunderland, England, and the eighth and current home to Premier League club Sunderland. With seating for 49,000 spectators, the Stadium of Light is the 10th largest football stadium in England. The stadium primarily hosts Sunderland home matches. The stadium was named by chairman Bob Murray to reflect the coal mining heritage of the North E",
+                    "image": {
+                              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sunderland_stadium_of_light.jpg/1920px-Sunderland_stadium_of_light.jpg",
+                              "title": "File:Sunderland stadium of light.jpg",
+                              "license": "CC BY-SA 3.0 de",
+                              "author": "Arne Müseler",
+                              "page": "https://commons.wikimedia.org/wiki/File:Sunderland_stadium_of_light.jpg"
+                    }
+          }
+]
