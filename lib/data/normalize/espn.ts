@@ -16,6 +16,7 @@ import type {
   TeamStatMap,
 } from "../types";
 import { estimateXg } from "../derive/xg";
+import { analyseMatch } from "../derive/match-analysis";
 import { fplIdFromEspn } from "../teams";
 
 function toNumber(v: string | number | undefined | null): number | null {
@@ -128,17 +129,31 @@ export function normalizeSummary(s: EspnSummary, core?: CoreExtras): MatchSummar
 
   const lineupFor = (homeAway: "home" | "away"): LineupPlayer[] => {
     const r = s.rosters?.find((x) => x.homeAway === homeAway);
-    return (r?.roster ?? []).map((p) => ({
-      name: p.athlete?.displayName ?? p.athlete?.shortName ?? "",
-      espnId: p.athlete?.id ?? null,
-      jersey: p.jersey ?? null,
-      position: p.position?.abbreviation ?? p.position?.name ?? null,
-      starter: Boolean(p.starter),
-      subbedIn: Boolean(p.subbedIn),
-      subbedOut: Boolean(p.subbedOut),
-    }));
+    return (r?.roster ?? []).map((p) => {
+      const stat = (name: string) => p.stats?.find((x) => x.name === name)?.value ?? 0;
+      const plays = p.plays ?? [];
+      const count = (f: (x: (typeof plays)[number]) => boolean | undefined) => plays.filter(f).length;
+      return {
+        name: p.athlete?.displayName ?? p.athlete?.shortName ?? "",
+        espnId: p.athlete?.id ?? null,
+        jersey: p.jersey ?? null,
+        position: p.position?.abbreviation ?? p.position?.name ?? null,
+        starter: Boolean(p.starter),
+        subbedIn: Boolean(p.subbedIn),
+        subbedOut: Boolean(p.subbedOut),
+        formationPlace: p.formationPlace ?? (p.starter ? 99 : 0),
+        // Roster stats first; the player's own plays as a fallback when ESPN leaves the stats out.
+        goals: stat("totalGoals") || count((x) => x.didScore && !x.ownGoal),
+        ownGoals: stat("ownGoals") || count((x) => x.ownGoal),
+        assists: stat("goalAssists") || count((x) => x.didAssist),
+        yellowCards: stat("yellowCards") || count((x) => x.yellowCard),
+        redCards: stat("redCards") || count((x) => x.redCard),
+        subMinute: plays.find((x) => x.substitution)?.clock?.displayValue ?? null,
+      };
+    });
   };
   const lineups = s.rosters && s.rosters.length ? { home: lineupFor("home"), away: lineupFor("away") } : null;
+  const teamStats = withDerivedStats(core?.stats);
   const referee = s.gameInfo?.officials?.find((o) => (o.position?.name ?? "").toLowerCase().includes("referee") && !(o.position?.name ?? "").toLowerCase().includes("assistant"));
 
   return {
@@ -160,8 +175,16 @@ export function normalizeSummary(s: EspnSummary, core?: CoreExtras): MatchSummar
     },
     headline: s.article?.headline ?? null,
     shots: matchShots(s, core, home, away),
-    teamStats: core?.stats ?? null,
+    teamStats,
+    analysis: core?.plays?.length ? analyseMatch(core.plays, home.team.id, away.team.id, teamStats) : null,
   };
+}
+
+/** ESPN's team stats plus "blocksMade" (outfield blocks = the opponent's blocked attempts), as FotMob shows. */
+function withDerivedStats(stats: { home: TeamStatMap; away: TeamStatMap } | null | undefined): { home: TeamStatMap; away: TeamStatMap } | null {
+  if (!stats) return null;
+  const blocks = (opp: TeamStatMap): TeamStatMap => (opp.blockedShots !== undefined ? { blocksMade: opp.blockedShots } : {});
+  return { home: { ...stats.home, ...blocks(stats.away) }, away: { ...stats.away, ...blocks(stats.home) } };
 }
 
 /**

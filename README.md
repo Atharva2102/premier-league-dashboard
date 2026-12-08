@@ -3,7 +3,6 @@
 An unofficial Premier League analytics dashboard in the style of the [Formula 1 Dashboard](https://app.formula1dashboard.com/):
 sidebar navigation, dark data-dense cards, evolution charts, player and club cards with real imagery, rich tooltips, an
 ESPN-style match centre with Opta xG shot maps, and a photorealistic 3D fly-in onto every stadium.
-
 Live data, no API keys required: the official Fantasy Premier League feed for season statistics, and ESPN's public soccer
 APIs for live scores, match events, box scores and per-shot Opta data. Scores refresh every 30 seconds while a match is in
 play, and results land in the table as soon as the final whistle goes (not when FPL confirms bonus points a day later).

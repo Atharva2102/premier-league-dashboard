@@ -36,19 +36,14 @@ export function ClubHero({ team, stadium, rank, points, played }: { team: TeamLi
       ) : (
         <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${team.primary}, #0d0612)` }} />
       )}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          // Neutral shade only behind the text: a club-colour wash tinted the whole stadium view (owner feedback).
-          background: "linear-gradient(180deg, rgba(7,3,9,0) 0%, rgba(7,3,9,0) 50%, rgba(7,3,9,0.55) 78%, rgba(7,3,9,0.82) 100%)",
-          // Google's terms require its logo and attribution (along the bottom edge) to stay legible, so the
-          // shade stops just above that strip in 3D mode.
-          ...(google ? { maskImage: "linear-gradient(to top, transparent 0, transparent 24px, black 44px)" } : null),
-        }}
-      />
+      {/* No shade over the map (owner feedback: first a club-colour wash, then a dark band, both looked wrong).
+          The text carries its own layered shadow so it stays legible on bright imagery. */}
       {/* Thin club-colour accent along the bottom edge keeps the identity without tinting the map. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1" style={{ background: team.primary }} />
-      <div className={cn("absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white transition-all duration-700", google && "pb-9", settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-90")}>
+      <div
+        className={cn("absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white transition-all duration-700", google && "pb-9", settled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-90")}
+        style={{ textShadow: "0 1px 2px rgba(0,0,0,0.9), 0 2px 10px rgba(0,0,0,0.7), 0 0 24px rgba(0,0,0,0.45)" }}
+      >
         <div className="flex items-end gap-4">
           <img src={team.badge} alt="" className="size-20 drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)] sm:size-24" />
           <div>

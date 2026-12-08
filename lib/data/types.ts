@@ -252,6 +252,15 @@ export type LineupPlayer = {
   starter: boolean;
   subbedIn: boolean;
   subbedOut: boolean;
+  /** Opta formation slot: 1 is the goalkeeper, 0 the bench. */
+  formationPlace: number;
+  goals: number;
+  ownGoals: number;
+  assists: number;
+  yellowCards: number;
+  redCards: number;
+  /** Clock label of the substitution ("61'") for players who came on or went off. */
+  subMinute: string | null;
 };
 
 export type MatchSummary = {
@@ -273,10 +282,37 @@ export type MatchSummary = {
   shots: MatchShots | null;
   /** Full team statistics (Opta via ESPN's core API), keyed by ESPN stat name; null when unavailable. */
   teamStats: { home: TeamStatMap; away: TeamStatMap } | null;
+  /** Half splits, attacking zones and momentum from the core play-by-play; null without it. */
+  analysis: MatchAnalysis | null;
 };
 
 /** ESPN stat name (e.g. "expectedGoalsOpenPlay", "duelsWon") → value. */
 export type TeamStatMap = Record<string, number>;
+
+/** Share (0-100) of a side's final-third actions down each flank, from that side's own attacking view. */
+export type AttackZones = { left: number; centre: number; right: number };
+
+export type MomentumPoint = {
+  /** Match minute on a continuous axis: first half 0-45 (+ stoppage squeezed in), second half from 45. */
+  minute: number;
+  period: 1 | 2;
+  /** -1 (away on top) to 1 (home on top). */
+  value: number;
+};
+
+export type MatchAnalysis = {
+  /**
+   * Per-half team stats counted from the play-by-play. Only stats whose full-match count reproduces ESPN's official
+   * figure for both sides are included, so a stat the feed counts differently is left out rather than shown wrong.
+   */
+  periods: { 1: { home: TeamStatMap; away: TeamStatMap }; 2: { home: TeamStatMap; away: TeamStatMap } } | null;
+  /** Stat keys in `periods` (the ones that passed the check). */
+  periodKeys: string[];
+  zones: { home: AttackZones; away: AttackZones } | null;
+  momentum: MomentumPoint[];
+  /** Length of the first half on the momentum axis, including stoppage time. */
+  firstHalfLength: number;
+};
 
 export type ShotOutcome = "goal" | "saved" | "off-target" | "blocked" | "woodwork";
 export type ShotSituation = "open-play" | "fast-break" | "corner" | "set-piece" | "throw-in" | "free-kick" | "penalty";

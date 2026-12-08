@@ -1,7 +1,7 @@
 # Premier League Dashboard — Build Notes
 
 Master reference for the state of the build. Read this first when resuming work.
-Last updated: 17 November 2026 (session 3, Phase 8 in progress). Season in the data: 2026/27, Gameweek 10 complete, GW11 next.
+Last updated: 7 December 2026 (Phase 10, owner feedback round of 5-7 Dec). Season in the data: 2026/27, Gameweek 14 complete, GW15 next.
 
 **Where things stand:** every page in the original plan is built and working (Phases 0-7). Phase 8 is the owner's
 first round of feedback: the stadium photo and player photo fixes are done; the Google 3D stadium fly-in is built
@@ -402,6 +402,55 @@ Phase 9, step 2: official xG and an ESPN-style match centre (28 Nov 2026, `feedb
 - Verified: lint, typecheck, 43 tests (`tests/shots.test.ts` checks Forest v Chelsea against ESPN's page: 1.45/1.22,
   open play 0.46/1.01, xGOT 2.79/1.75, Delap 0.06/0.15/22 yds), build; 10 sampled matches reproduce score and team
   xG; `/fixtures/119`, `/fixtures/118`, `/players/411`, `/clubs/arsenal`, `/fixtures` driven in Chrome at 1440/390 px.
+
+Phase 10: FotMob-style match page, line-ups on a pitch, momentum, player fixtures (7 Dec 2026, `feedback/latest feedbacka nd fixes/`):
+
+- Owner asked for: FotMob's match stats (All / 1st / 2nd, attacking zones), a momentum chart, line-ups on a pitch, more
+  than one "Next up" fixture, the season shot map laid out pitch-left / tiles-right, and a fix for the serif font in
+  the shot map's situation dropdown (a native `<select>`; Windows draws its list in the system font).
+- Match page (`components/match/match-centre.tsx`) is now tabbed (`match-tabs.tsx`; tab kept in the URL hash
+  `#stats` / `#lineups`): Overview (team stats, xG, momentum, shot map, goal frame, xG race, timeline), Stats
+  (`match-stats-panel.tsx`), Line-ups (`lineup-pitch.tsx`). The old list `LineupsCard` is the fallback when ESPN has
+  no starters.
+- `lib/data/derive/match-analysis.ts` (`MatchSummary.analysis`) works from the core play-by-play (~1,470 Opta events;
+  x/y from the acting side's view, y = 0 its right touchline):
+  - Half splits: a stat is shown by half only if its full-match play count equals ESPN's official figure for both
+    sides (`periodKeys`). Passes, tackles and duels never match, so they are whole-match only; yellows fail when a
+    second yellow becomes a red. xG by half shares the official team xG in proportion to per-shot sums (per-shot
+    2.91 v team 2.73 in Chelsea v Liverpool). Possession by half = share of on-ball actions (checked within 4 pts).
+  - Attacking zones: on-ball actions in the opponent's half by width third; within ~4 pts of FotMob.
+  - Momentum: our own estimate (opponent-half actions weighted by depth squared, shots by xG, Gaussian-smoothed per
+    half, scaled to ±1). Glossary key `momentum` says so. ESPN's numeric clock stops at 45:00/90:00.
+- New stat rows: Shots off target (ESPN counts blocked attempts in it), Blocks (`blocksMade` = opponent's blocked
+  shots, added in `withDerivedStats`). FotMob's physical stats (distance, sprints) are in no feed we read; not built.
+- Line-ups: roster schema now reads `formationPlace`, per-player `stats` and `plays` (goals, assists, cards, sub
+  minute). `components/match/lineup-layout.ts` sorts starters deepest to most advanced and cuts them by the formation
+  digits (LM/RM are the pivot in a 4-2-3-1 but wide men in a 4-4-2), then orders each row left to right. Horizontal
+  pitch at md+, vertical on phones. Chips join FPL players on `espnId` (photo, web name, link) and switch between Match
+  / Season G+A / FPL points / FPL price (FotMob's transfer values have no free source). ESPN has no coach data.
+- Player page "Next up": next 8 fixtures with an FPL difficulty-coloured strip. Season shot map (player + club):
+  pitch left (3fr), stat tiles 2 x 3 stretched to the pitch height (stacked on mobile); situation filter is the
+  shadcn `Select`.
+- Verified: typecheck, lint, 51 tests (8 new in `tests/match-analysis.test.ts` against Chelsea 3-0 Liverpool,
+  fixture `tests/fixtures/espn-che-liv.json`), `next build`; `/fixtures/134` (all three tabs, 1st-half toggle via
+  CDP clicks), `/players/430`, `/clubs/arsenal` (dropdown open) driven in Chrome at 1440 px and 390 px, no console
+  errors.
+- Gotcha: after editing a client component, `next dev` served stale server HTML for it (hydration mismatch showing the
+  old markup) until the dev server was restarted.
+
+- Follow-up the same evening (owner screenshots loose in `feedback/`, FotMob references): larger type across stat
+  tables (15 px rows), Stats tab as balanced CSS columns (`lg:columns-2`, no tall gap), Match facts hides empty
+  categories. Attacking zones redrawn FotMob-style: dark pitch, tag-shaped arrows with a gradient fading towards
+  halfway, team-colour pills with contrast-picked text. Line-ups on a dark pitch (CSS-border markings so the centre
+  circle stays round), height capped at clamp(500px, 44vw, 660px), FotMob-sized photos (56 px at lg) and 15 px names;
+  compact chips on phones. `PlayerPhoto` pins width/height inline, so pass `style={{ width: undefined, height:
+  undefined }}` when sizing it with classes.
+
+- Second follow-up: the Stats tab still showed a ~180 px gap (CSS columns can only break between whole cards). Now
+  `components/match/balanced-columns.tsx` measures each card (ResizeObserver), brute-forces the order-preserving
+  two-column split with the smallest height difference (first card pinned top-left), and puts Attacking zones last in
+  the shorter column, stretched to fill (its natural height is read with the stretch briefly off, to avoid a resize
+  loop). One column below lg. Line-up view switch (Season G+A / FPL points / FPL price) now also tags every substitute.
 
 ### Next steps (in priority order)
 

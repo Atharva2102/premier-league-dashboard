@@ -221,6 +221,25 @@ export const EspnSummarySchema = z.object({
               subbedIn: z.union([z.boolean(), z.object({}).loose()]).optional(),
               subbedOut: z.union([z.boolean(), z.object({}).loose()]).optional(),
               athlete: z.object({ id: z.string().optional(), displayName: z.string().optional(), shortName: z.string().optional() }).optional(),
+              // Opta formation slot (1 = goalkeeper; 0 = bench). Used to draw the line-up on a pitch.
+              formationPlace: z.coerce.number().optional().catch(undefined),
+              stats: z.array(z.object({ name: z.string(), value: z.number().nullable().optional() })).optional().catch(undefined),
+              // Goals, cards and substitutions involving this player, with the match clock.
+              plays: z
+                .array(
+                  z.object({
+                    clock: z.object({ displayValue: z.string().optional(), value: z.number().optional() }).optional(),
+                    substitution: z.boolean().optional(),
+                    didScore: z.boolean().optional(),
+                    didAssist: z.boolean().optional(),
+                    yellowCard: z.boolean().optional(),
+                    redCard: z.boolean().optional(),
+                    ownGoal: z.boolean().optional(),
+                    penaltyKick: z.boolean().optional(),
+                  }),
+                )
+                .optional()
+                .catch(undefined),
             }),
           )
           .optional(),

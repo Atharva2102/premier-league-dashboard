@@ -47,6 +47,7 @@ export const SHOTS: StatGroup = {
   rows: [
     { key: "shotsOnTarget", label: "Shots on goal", glossary: "shotsOnTarget" },
     { key: "totalShots", label: "Shots", glossary: "shots" },
+    { key: "shotsOffTarget", label: "Shots off target" },
     { key: "blockedShots", label: "Shots blocked" },
     { key: "hitWoodwork", label: "Hit woodwork" },
     { key: "attemptsIbox", label: "Attempts inside box" },
@@ -103,6 +104,7 @@ export const DEFENCE: StatGroup = {
     { key: "effectiveTackles", label: "Tackles won" },
     { key: "interceptions", label: "Interceptions" },
     { key: "totalClearance", label: "Clearances" },
+    { key: "blocksMade", label: "Blocks", glossary: "blocks" },
     { key: "ballRecovery", label: "Recoveries" },
     { key: "possWonAtt3rd", label: "Possession won in final third" },
     { key: "ppda", label: "PPDA", format: "dec1", glossary: "ppda" },

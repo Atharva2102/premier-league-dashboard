@@ -19,7 +19,7 @@ function Value({ v, align }: { v: { value: string; pct: string | null }; align: 
   return (
     <span className={cn("inline-flex items-baseline gap-1 tabular", align === "right" && "flex-row-reverse")}>
       <span>{v.value}</span>
-      {v.pct ? <span className="text-[11px] font-normal text-muted-foreground">({v.pct})</span> : null}
+      {v.pct ? <span className="text-xs font-normal text-muted-foreground">({v.pct})</span> : null}
     </span>
   );
 }
@@ -28,7 +28,7 @@ function Value({ v, align }: { v: { value: string; pct: string | null }; align: 
 export function SummaryStats({ rows, stats, home, away, colors }: Sides & { rows: StatDef[]; stats: { home: TeamStatMap; away: TeamStatMap } }) {
   return (
     <SectionCard title="Team stats">
-      <div className="mb-1 grid grid-cols-2 items-center text-xs font-bold">
+      <div className="mb-1 grid grid-cols-2 items-center text-sm font-bold">
         <span className="inline-flex items-center gap-1.5">
           <img src={home.badge} alt="" className="size-6" />
           <span className="size-2.5 rounded-sm" style={{ background: colors.home }} /> {home.abbr}
@@ -49,17 +49,17 @@ export function SummaryStats({ rows, stats, home, away, colors }: Sides & { rows
           return (
             <div key={def.key} className="py-2.5">
               <div className="grid grid-cols-[auto_1fr_auto] items-baseline gap-2">
-                <span className="text-xl leading-none font-extrabold">
+                <span className="text-2xl leading-none font-extrabold">
                   <Value v={h} align="left" />
                 </span>
-                <span className="text-center text-xs font-semibold text-foreground/85">
+                <span className="text-center text-sm font-semibold text-foreground/85">
                   <Label def={def} />
                 </span>
-                <span className="text-right text-xl leading-none font-extrabold">
+                <span className="text-right text-2xl leading-none font-extrabold">
                   <Value v={a} align="right" />
                 </span>
               </div>
-              <div className="mt-2 flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label={`${def.label}: ${home.abbr} ${h.value}, ${away.abbr} ${a.value}`}>
+              <div className="mt-2.5 flex h-2 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label={`${def.label}: ${home.abbr} ${h.value}, ${away.abbr} ${a.value}`}>
                 <div className="h-full rounded-l-full" style={{ width: `${share}%`, background: colors.home }} />
                 <div className="h-full flex-1 rounded-r-full" style={{ background: hatch(colors.away) }} />
               </div>
@@ -95,9 +95,9 @@ export function statRows(group: StatGroup, stats: { home: TeamStatMap; away: Tea
 
 export function StatTableBody({ rows, stats, home, away, colors }: Sides & { rows: StatRow[]; stats: { home: TeamStatMap; away: TeamStatMap } }) {
   return (
-    <table className="w-full text-sm">
+    <table className="w-full text-[15px]">
       <thead>
-        <tr className="border-b border-border/60 text-[11px] font-bold text-muted-foreground">
+        <tr className="border-b border-border/60 text-xs font-bold text-muted-foreground">
           <th scope="col" className="px-4 pb-1.5 text-left">
             {home.abbr}
           </th>
@@ -119,14 +119,14 @@ export function StatTableBody({ rows, stats, home, away, colors }: Sides & { row
           const awayLeads = lowerLeads ? av < hv : av > hv;
           return (
             <tr key={def.key} className="border-b border-border/40 last:border-0 odd:bg-muted/20">
-              <td className="relative py-2 pr-2 pl-4 font-bold">
+              <td className="relative py-2.5 pr-2 pl-4 font-bold">
                 {homeLeads ? <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r" style={{ background: colors.home }} /> : null}
                 <Value v={h} align="left" />
               </td>
-              <th scope="row" className="py-2 text-center text-[13px] font-normal text-foreground/85">
+              <th scope="row" className="py-2.5 text-center text-[15px] font-medium text-foreground/90">
                 <Label def={def} />
               </th>
-              <td className="relative py-2 pr-4 pl-2 text-right font-bold">
+              <td className="relative py-2.5 pr-4 pl-2 text-right font-bold">
                 {awayLeads ? <span className="absolute inset-y-1.5 right-0 w-[3px] rounded-l" style={{ background: colors.away }} /> : null}
                 <Value v={a} align="right" />
               </td>

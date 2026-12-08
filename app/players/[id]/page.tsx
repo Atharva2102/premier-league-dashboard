@@ -56,8 +56,7 @@ async function Player({ params }: { params: PageProps<"/players/[id]">["params"]
   };
   const goalsRank = rankIn("goals");
   const assistsRank = rankIn("assists");
-  const next = fixtures.find((f) => !f.finished && (f.homeId === p.teamId || f.awayId === p.teamId));
-  const nextOpp = next ? tl[next.homeId === p.teamId ? next.awayId : next.homeId] : undefined;
+  const upcoming = fixtures.filter((f) => !f.finished && (f.homeId === p.teamId || f.awayId === p.teamId)).slice(0, 8);
   const duties = [
     p.penaltiesOrder ? `${ordinal(p.penaltiesOrder)} choice penalty taker` : null,
     p.freeKicksOrder ? `${ordinal(p.freeKicksOrder)} choice free-kick taker` : null,
@@ -135,24 +134,7 @@ async function Player({ params }: { params: PageProps<"/players/[id]">["params"]
         <Suspense fallback={<Skeleton className="h-72 w-full" />}>
           <History playerId={p.id} color={team?.chart ?? "#e90052"} />
         </Suspense>
-        <SectionCard title="Next up" description={next ? `Gameweek ${next.gameweek}` : "Season complete"}>
-          {next && nextOpp ? (
-            <Link href={`/fixtures/${next.id}`} className="flex items-center gap-3 rounded-lg bg-muted/40 p-3 ring-1 ring-border/60 hover:bg-muted/70">
-              <img src={nextOpp.badge} alt="" className="size-10" />
-              <div>
-                <div className="text-sm font-bold">
-                  {next.homeId === p.teamId ? "vs" : "at"} {nextOpp.name}
-                </div>
-                <div className="text-xs text-muted-foreground">{fmtDate(next.kickoff, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} UK</div>
-              </div>
-              <span className="ml-auto rounded bg-background/60 px-1.5 py-0.5 text-[10px] font-semibold">
-                <StatTooltip glossary="strength">Difficulty {next.homeId === p.teamId ? next.homeDifficulty : next.awayDifficulty}/5</StatTooltip>
-              </span>
-            </Link>
-          ) : (
-            <p className="text-sm text-muted-foreground">No remaining fixtures.</p>
-          )}
-        </SectionCard>
+        <NextUp teamId={p.teamId} upcoming={upcoming} tl={tl} />
       </div>
     </div>
   );
@@ -306,5 +288,66 @@ function NewsPill({ status, news }: { status: string; news: string }) {
       </span>
       <span className="truncate font-medium">{news}</span>
     </div>
+  );
+}
+
+/** FPL's fixture difficulty colours (1 easiest, 5 hardest), as on the official Fixture Difficulty Rating table. */
+const FDR_STYLE: Record<number, string> = {
+  1: "bg-[#257d5a] text-white",
+  2: "bg-[#00ff86] text-[#0d0612]",
+  3: "bg-[#e7e7e7] text-[#0d0612]",
+  4: "bg-[#ff1751] text-white",
+  5: "bg-[#80072d] text-white",
+};
+
+type Upcoming = Awaited<ReturnType<typeof getSeasonContext>>["fixtures"][number];
+
+/** The next eight fixtures: a difficulty strip to read the run at a glance, then one row per match. */
+function NextUp({ teamId, upcoming, tl }: { teamId: number; upcoming: Upcoming[]; tl: ReturnType<typeof teamLiteMap> }) {
+  const rows = upcoming.map((f) => {
+    const home = f.homeId === teamId;
+    return { f, home, opp: tl[home ? f.awayId : f.homeId], difficulty: home ? f.homeDifficulty : f.awayDifficulty };
+  });
+  const avg = rows.length ? rows.reduce((a, r) => a + r.difficulty, 0) / rows.length : 0;
+  return (
+    <SectionCard
+      title="Next up"
+      description={rows.length ? `Next ${rows.length} fixture${rows.length === 1 ? "" : "s"} · average difficulty ${avg.toFixed(1)}/5` : "Season complete"}
+    >
+      {rows.length ? (
+        <div className="flex flex-col gap-3">
+          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${rows.length}, minmax(0, 1fr))` }} aria-hidden>
+            {rows.map(({ f, home, opp, difficulty }) => (
+              <div key={f.id} className={cn("rounded-md px-1 py-1.5 text-center leading-tight", FDR_STYLE[difficulty] ?? FDR_STYLE[3])}>
+                <div className="text-xs font-extrabold">{opp?.abbr ?? "?"}</div>
+                <div className="text-[10px] font-semibold opacity-80">{home ? "Home" : "Away"}</div>
+              </div>
+            ))}
+          </div>
+          <ul className="flex flex-col gap-2">
+            {rows.map(({ f, home, opp, difficulty }) => (
+              <li key={f.id}>
+                <Link href={`/fixtures/${f.id}`} className="flex items-center gap-3 rounded-lg bg-muted/40 p-3 ring-1 ring-border/60 hover:bg-muted/70">
+                  {opp ? <img src={opp.badge} alt="" className="size-9" /> : null}
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-bold">
+                      {home ? "vs" : "at"} {opp?.name ?? "TBC"}
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      GW{f.gameweek} · {f.kickoff ? `${fmtDate(f.kickoff, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} UK` : "Date to be confirmed"}
+                    </div>
+                  </div>
+                  <span className={cn("ml-auto shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold", FDR_STYLE[difficulty] ?? FDR_STYLE[3])}>
+                    <StatTooltip glossary="strength">Difficulty {difficulty}/5</StatTooltip>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">No remaining fixtures.</p>
+      )}
+    </SectionCard>
   );
 }

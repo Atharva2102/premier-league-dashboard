@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Users, Whistle } from "lucide-react";
@@ -104,38 +105,32 @@ async function Match({ params }: { params: PageProps<"/fixtures/[id]">["params"]
         <Sheet fixtureId={fixture.id} />
       </Suspense>
 
-      {fplEvents.length ? (
+      {fplEvents.some((s) => s.home.length || s.away.length) ? (
         <SectionCard title="Match facts (FPL)" description="Goals, assists and cards as credited by the Premier League">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {fplEvents.map((s) => (
-              <div key={s.identifier} className="rounded-lg bg-muted/40 p-3 ring-1 ring-border/60">
-                <div className="mb-1 text-[10px] font-bold tracking-wide text-muted-foreground uppercase">{s.identifier.replace(/_/g, " ")}</div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div>
-                    {s.home.map((e) => (
-                      <div key={e.id}>
-                        <Link href={`/players/${e.id}`} className="hover:underline">
-                          {e.name}
-                        </Link>
-                        {e.value > 1 ? ` ×${e.value}` : ""}
+          {/* Categories with nothing to report are left out rather than shown as empty boxes. */}
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {fplEvents
+              .filter((s) => s.home.length || s.away.length)
+              .map((s) => (
+                <div key={s.identifier} className="rounded-lg bg-muted/40 p-3.5 ring-1 ring-border/60">
+                  <div className="mb-1.5 text-xs font-bold tracking-wide text-muted-foreground uppercase">{s.identifier.replace(/_/g, " ")}</div>
+                  <div className="grid grid-cols-2 gap-2 text-[15px]">
+                    {[s.home, s.away].map((list, i) => (
+                      <div key={i} className={cn(i === 1 && "text-right")}>
+                        {list.map((e) => (
+                          <div key={e.id}>
+                            <Link href={`/players/${e.id}`} className="font-medium hover:underline">
+                              {e.name}
+                            </Link>
+                            {e.value > 1 ? ` ×${e.value}` : ""}
+                          </div>
+                        ))}
+                        {!list.length ? <span className="text-muted-foreground">—</span> : null}
                       </div>
                     ))}
-                    {!s.home.length ? <span className="text-muted-foreground">—</span> : null}
-                  </div>
-                  <div className="text-right">
-                    {s.away.map((e) => (
-                      <div key={e.id}>
-                        <Link href={`/players/${e.id}`} className="hover:underline">
-                          {e.name}
-                        </Link>
-                        {e.value > 1 ? ` ×${e.value}` : ""}
-                      </div>
-                    ))}
-                    {!s.away.length ? <span className="text-muted-foreground">—</span> : null}
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
         </SectionCard>
       ) : null}
@@ -144,7 +139,7 @@ async function Match({ params }: { params: PageProps<"/fixtures/[id]">["params"]
 }
 
 async function Sheet({ fixtureId }: { fixtureId: number }) {
-  const { teams, fixtures } = await getSeasonContext();
+  const { teams, fixtures, players } = await getSeasonContext();
   const fixture = fixtures.find((f) => f.id === fixtureId)!;
   const tl = teamLiteMap(teams);
   let summary = null;
@@ -162,7 +157,14 @@ async function Sheet({ fixtureId }: { fixtureId: number }) {
       </SectionCard>
     );
   }
-  return <MatchCentre fixture={toFixtureLite(fixture)} match={match} summary={summary} teams={tl} />;
+  // Photos, links and FPL figures for the line-up pitch, joined on ESPN athlete id. Only the two clubs' players are
+  // sent to the client.
+  const lineupInfo = Object.fromEntries(
+    players
+      .filter((p) => p.espnId && (p.teamId === fixture.homeId || p.teamId === fixture.awayId))
+      .map((p) => [p.espnId!, { id: p.id, webName: p.webName, photo: p.photo, price: p.price, goals: p.goals, assists: p.assists, points: p.totalPoints }]),
+  );
+  return <MatchCentre fixture={toFixtureLite(fixture)} match={match} summary={summary} teams={tl} lineupInfo={lineupInfo} />;
 }
 
 /** "xG 1.84 – 0.62" under the score; streams in after the header so the page is not held up by ESPN. */

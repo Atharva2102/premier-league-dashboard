@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChartTooltip } from "@/components/charts/chart-tooltip";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { SeasonShot } from "@/lib/data/season-shots";
 import { cn } from "@/lib/utils";
 import { BODY_LABEL, KIND_LABEL, kindOf, OUTCOME_LABEL, SITUATION_LABEL, type ShotKind } from "./labels";
@@ -92,16 +93,18 @@ export function SeasonShotMap({
             ))}
           </div>
         ) : null}
-        <label className="sr-only" htmlFor="season-situ">
-          Situation
-        </label>
-        <select id="season-situ" value={situ} onChange={(e) => setSitu(e.target.value as Situ)} className="h-8 rounded-md bg-muted/60 px-2.5 text-xs font-semibold ring-1 ring-border/60">
-          {(Object.keys(SITU_LABEL) as Situ[]).map((k) => (
-            <option key={k} value={k}>
-              {SITU_LABEL[k]}
-            </option>
-          ))}
-        </select>
+        <Select value={situ} onValueChange={(v) => v && setSitu(v as Situ)}>
+          <SelectTrigger size="sm" className="min-w-36" aria-label="Situation">
+            <SelectValue>{(v: Situ) => SITU_LABEL[v]}</SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            {(Object.keys(SITU_LABEL) as Situ[]).map((k) => (
+              <SelectItem key={k} value={k}>
+                {SITU_LABEL[k]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Show outcomes">
           {KINDS.map((k) => (
             <button
@@ -121,74 +124,92 @@ export function SeasonShotMap({
         </div>
       </div>
 
-      <dl className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-        {totals.map(([v, l]) => (
-          <div key={l} className="rounded-md bg-muted/40 px-2.5 py-1.5 ring-1 ring-border/50">
-            <dd className="text-base font-extrabold tabular">{v}</dd>
-            <dt className="text-[10px] text-muted-foreground">{l}</dt>
-          </div>
-        ))}
-      </dl>
-
-      <div className="relative mx-auto w-full max-w-xl">
-        <svg viewBox={`-2 -3 ${W + 4} ${H + 4.5}`} className="block w-full" role="img" aria-label={`Season shot map: ${shown.length} shots, ${goals} goals, ${xg.toFixed(2)} xG`} onPointerLeave={() => setHover(null)}>
-          <HalfPitch />
-          {ordered.map((s) => {
-            const p = place(s);
-            // Smaller than the match map: a season puts dozens of shots in the same few square metres.
-            const r = 0.6 + 1.55 * Math.sqrt(s.xg);
-            const opp = opponents[s.opponentId];
-            const open = () => router.push(`/fixtures/${s.fixtureId}`);
-            return (
-              <g
-                key={`${s.fixtureId}-${s.id}`}
-                tabIndex={0}
-                role="link"
-                aria-label={`${showShooter ? `${s.player}, ` : ""}${s.minuteLabel} v ${opp?.name ?? "opponent"}, ${OUTCOME_LABEL[s.outcome].toLowerCase()}, ${s.xg.toFixed(2)} xG`}
-                className="cursor-pointer outline-none"
-                opacity={hover && hover !== s ? 0.45 : 1}
-                onPointerEnter={() => setHover(s)}
-                onFocus={() => setHover(s)}
-                onBlur={() => setHover(null)}
-                onClick={open}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") open();
-                }}
-              >
-                <circle cx={p.x} cy={p.y} r={Math.max(r, 1.8)} fill="transparent" />
-                <ShotGlyph kind={kindOf(s.outcome)} cx={p.x} cy={p.y} r={r} color={markColor} dashed={s.outcome === "woodwork"} />
-              </g>
-            );
-          })}
-        </svg>
-        {hover && pos ? (
-          <div
-            className="pointer-events-none absolute z-10"
-            style={{
-              left: `${((pos.x + 2) / (W + 4)) * 100}%`,
-              top: `${((pos.y + 3) / (H + 4.5)) * 100}%`,
-              transform: `translate(${pos.x < W * 0.3 ? "-10px" : pos.x > W * 0.7 ? "calc(-100% + 10px)" : "-50%"}, ${pos.y > H / 2 ? "calc(-100% - 14px)" : "14px"})`,
-            }}
+      {/* Owner's sketch: the pitch large on the left, the totals stacked beside it (stacked below on mobile). */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="relative w-full">
+          <svg
+            viewBox={`-2 -3 ${W + 4} ${H + 4.5}`}
+            className="block w-full"
+            role="img"
+            aria-label={`Season shot map: ${shown.length} shots, ${goals} goals, ${xg.toFixed(2)} xG`}
+            onPointerLeave={() => setHover(null)}
           >
-            <ChartTooltip
-              badge={opponents[mode === "for" ? hover.opponentId : hover.teamId]?.badge}
-              title={showShooter || mode === "against" ? hover.player : `${hover.wasHome ? "v" : "at"} ${opponents[hover.opponentId]?.name ?? ""}`}
-              subtitle={
-                mode === "for" && showShooter
-                  ? `${hover.wasHome ? "v" : "at"} ${opponents[hover.opponentId]?.abbr ?? ""} · GW${hover.gameweek ?? "?"} · ${hover.minuteLabel} · ${OUTCOME_LABEL[hover.outcome]}`
-                  : `GW${hover.gameweek ?? "?"} · ${hover.minuteLabel} · ${OUTCOME_LABEL[hover.outcome]}`
-              }
-              rows={[
-                { label: "xG", value: hover.xg.toFixed(2) },
-                ...(hover.xgot ? [{ label: "xGOT", value: hover.xgot.toFixed(2) }] : []),
-                { label: "Situation", value: SITUATION_LABEL[hover.situation] },
-                { label: "Shot", value: BODY_LABEL[hover.bodyPart] },
-                ...(hover.distanceYards !== null ? [{ label: "Distance", value: `${hover.distanceYards} yds` }] : []),
-              ]}
-            />
-          </div>
-        ) : null}
-        {!shown.length ? <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-white/90">No shots match these filters</div> : null}
+            <HalfPitch />
+            {ordered.map((s) => {
+              const p = place(s);
+              // Smaller than the match map: a season puts dozens of shots in the same few square metres.
+              const r = 0.6 + 1.55 * Math.sqrt(s.xg);
+              const opp = opponents[s.opponentId];
+              const open = () => router.push(`/fixtures/${s.fixtureId}`);
+              return (
+                <g
+                  key={`${s.fixtureId}-${s.id}`}
+                  tabIndex={0}
+                  role="link"
+                  aria-label={`${showShooter ? `${s.player}, ` : ""}${s.minuteLabel} v ${opp?.name ?? "opponent"}, ${OUTCOME_LABEL[s.outcome].toLowerCase()}, ${s.xg.toFixed(2)} xG`}
+                  className="cursor-pointer outline-none"
+                  opacity={hover && hover !== s ? 0.45 : 1}
+                  onPointerEnter={() => setHover(s)}
+                  onFocus={() => setHover(s)}
+                  onBlur={() => setHover(null)}
+                  onClick={open}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") open();
+                  }}
+                >
+                  <circle cx={p.x} cy={p.y} r={Math.max(r, 1.8)} fill="transparent" />
+                  <ShotGlyph kind={kindOf(s.outcome)} cx={p.x} cy={p.y} r={r} color={markColor} dashed={s.outcome === "woodwork"} />
+                </g>
+              );
+            })}
+          </svg>
+          {hover && pos ? (
+            <div
+              className="pointer-events-none absolute z-10"
+              style={{
+                left: `${((pos.x + 2) / (W + 4)) * 100}%`,
+                top: `${((pos.y + 3) / (H + 4.5)) * 100}%`,
+                transform: `translate(${pos.x < W * 0.3 ? "-10px" : pos.x > W * 0.7 ? "calc(-100% + 10px)" : "-50%"}, ${pos.y > H / 2 ? "calc(-100% - 14px)" : "14px"})`,
+              }}
+            >
+              <ChartTooltip
+                badge={opponents[mode === "for" ? hover.opponentId : hover.teamId]?.badge}
+                title={showShooter || mode === "against" ? hover.player : `${hover.wasHome ? "v" : "at"} ${opponents[hover.opponentId]?.name ?? ""}`}
+                subtitle={
+                  mode === "for" && showShooter
+                    ? `${hover.wasHome ? "v" : "at"} ${opponents[hover.opponentId]?.abbr ?? ""} · GW${hover.gameweek ?? "?"} · ${hover.minuteLabel} · ${OUTCOME_LABEL[hover.outcome]}`
+                    : `GW${hover.gameweek ?? "?"} · ${hover.minuteLabel} · ${OUTCOME_LABEL[hover.outcome]}`
+                }
+                rows={[
+                  { label: "xG", value: hover.xg.toFixed(2) },
+                  ...(hover.xgot ? [{ label: "xGOT", value: hover.xgot.toFixed(2) }] : []),
+                  {
+                    label: "Situation",
+                    value: SITUATION_LABEL[hover.situation],
+                  },
+                  { label: "Shot", value: BODY_LABEL[hover.bodyPart] },
+                  ...(hover.distanceYards !== null
+                    ? [
+                        {
+                          label: "Distance",
+                          value: `${hover.distanceYards} yds`,
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+            </div>
+          ) : null}
+          {!shown.length ? <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-white/90">No shots match these filters</div> : null}
+        </div>
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 lg:auto-rows-fr lg:gap-3">
+          {totals.map(([v, l]) => (
+            <div key={l} className="flex flex-col justify-center rounded-lg bg-muted/40 px-3 py-2 ring-1 ring-border/50 lg:px-5">
+              <dd className="text-base font-extrabold tabular lg:text-3xl">{v}</dd>
+              <dt className="text-[10px] text-muted-foreground lg:text-sm">{l}</dt>
+            </div>
+          ))}
+        </dl>
       </div>
       <p className="text-center text-[11px] text-muted-foreground">
         Marker size shows xG from ESPN&apos;s per-shot data (Opta). The season xG published by FPL can differ by a few tenths. Select a shot to open the match.
@@ -198,7 +219,12 @@ export function SeasonShotMap({
 }
 
 function HalfPitch() {
-  const line = { fill: "none", stroke: "#ffffff", strokeOpacity: 0.55, strokeWidth: 0.3 } as const;
+  const line = {
+    fill: "none",
+    stroke: "#ffffff",
+    strokeOpacity: 0.55,
+    strokeWidth: 0.3,
+  } as const;
   const arcDy = 16.5 - 11;
   const arcDx = Math.sqrt(9.15 ** 2 - arcDy ** 2);
   return (
